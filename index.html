@@ -4,528 +4,982 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alitas Dival | El Verdadero Sabor</title>
+    <meta name="description"
+        content="Alitas Dival - Sabor Celestial en alitas crujientes, hamburguesas al grill y snacks en San Felipe de Jesús, CDMX. Pide por WhatsApp, DiDi Food o Rappi.">
+    <meta name="theme-color" content="#050507">
+    <title>Alitas Dival | Sabor Celestial — Alitas y Burgers en CDMX</title>
 
     <!-- Favicon -->
     <link rel="icon" href="./assets/favicon-32x32.png" type="image/png">
     <link rel="apple-touch-icon" href="./assets/favicon-32x32.png">
 
-    <!-- Google Fonts: Oswald (Encabezados) y Poppins (Textos) -->
+    <!-- Preload de recursos críticos (LCP) -->
+    <link rel="preload" as="image" href="./assets/AlitasDivalLogo.png">
+    <link rel="preload" as="image" href="./assets/carrusel-alitas.png">
+
+    <!-- Google Fonts: Lilita One + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- FontAwesome para íconos -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- FontAwesome (Carga diferida no bloqueante) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    </noscript>
 
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <!-- Botón Flotante WhatsApp -->
-    <a href="https://wa.me/525513352909?text=Hola,%20me%20gustaría%20hacer%20un%20pedido" class="whatsapp-float"
-        target="_blank" aria-label="Pedir por WhatsApp">
-        <span class="whatsapp-tooltip">¿SE TE ANTOJÓ? ¡PIDE AHORA MISMO!</span>
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <!-- Barra de progreso de lectura -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Navegación Flotante -->
-    <header id="navbar" class="navbar floating-nav">
-        <div class="nav-container">
-            <a href="#inicio" class="logo-link">
-                <div class="logo-wrapper">
-                    <img src="./assets/AlitasDivalLogo.png" alt="Logo Alitas Dival" class="logo">
-                </div>
+    <!-- Widget Flotante Izquierdo: WhatsApp -->
+    <div class="whatsapp-widget" id="whatsapp-widget">
+        <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20me%20gustar%C3%ADa%20hacer%20un%20pedido"
+            class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Hacer pedido por WhatsApp">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        </a>
+
+        <div class="whatsapp-bubble" id="whatsapp-bubble" role="status">
+            <button type="button" class="bubble-close" id="close-wa-bubble"
+                aria-label="Cerrar aviso de WhatsApp">&times;</button>
+            <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20me%20gustar%C3%ADa%20hacer%20un%20pedido"
+                target="_blank" rel="noopener noreferrer" class="bubble-link">
+                <span class="bubble-status"><span class="status-dot"></span> Abierto · Respuesta rápida</span>
+                <p>¿Se te antojó? <strong>¡Pide por WhatsApp!</strong></p>
             </a>
+        </div>
+    </div>
 
-            <div class="menu-toggle" id="mobile-menu">
-                <div class="hamburger"></div>
-            </div>
-
-            <nav class="nav-menu">
+    <!-- Header Navbar Negro Cristal -->
+    <header id="navbar" class="floating-nav">
+        <div class="nav-container">
+            <nav class="nav-side nav-left" aria-label="Navegación principal izquierda">
                 <ul>
                     <li><a href="#inicio" class="nav-link">Inicio</a></li>
                     <li><a href="#menu-oficial" class="nav-link">Menú</a></li>
-                    <li><a href="#galeria" class="nav-link">Galería</a></li>
-                    <li><a href="#eventos" class="nav-link">Eventos</a></li>
-                    <li><a href="#ubicacion" class="nav-link">Ubicación</a></li>
-                    <li><a href="#ubicacion" class="btn-nav glow-effect"><i class="fas fa-motorcycle"></i> Pedir
-                            Ahora</a></li>
+                    <li><a href="#nosotros" class="nav-link">Conócenos</a></li>
                 </ul>
             </nav>
+
+            <a href="#inicio" class="logo-link" aria-label="Alitas Dival - Ir al inicio">
+                <img src="./assets/AlitasDivalLogo.png" alt="Logo Alitas Dival" class="nav-logo-img" width="128"
+                    height="128" fetchpriority="high">
+            </a>
+
+            <nav class="nav-side nav-right" aria-label="Navegación principal derecha">
+                <ul>
+                    <li><a href="#eventos" class="nav-link">Eventos</a></li>
+                    <li><a href="#ubicacion" class="nav-link">Ubicación</a></li>
+                    <li>
+                        <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20hacer%20un%20pedido%20ahora%20mismo"
+                            target="_blank" rel="noopener noreferrer" class="btn-nav glow-effect">
+                            <i class="fas fa-motorcycle" aria-hidden="true"></i> Pide Ahora
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Botón Hamburguesa con forma de Hamburguesa (SVG con líneas y curvas) para móvil -->
+            <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="mobile-drawer">
+                <svg class="burger-svg" viewBox="0 0 36 32" width="34" height="30" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path class="burger-part burger-bun-top" d="M5 13C5 7.2 10.8 4 18 4C25.2 4 31 7.2 31 13H5Z"
+                        stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle class="burger-seed" cx="13.5" cy="8.5" r="1" fill="currentColor" />
+                    <circle class="burger-seed" cx="18" cy="7.2" r="1" fill="currentColor" />
+                    <circle class="burger-seed" cx="22.5" cy="8.5" r="1" fill="currentColor" />
+                    <path class="burger-part burger-patty"
+                        d="M3.5 18C6 16.3 8.5 19.7 11 18C13.5 16.3 16 19.7 18.5 18C21 16.3 23.5 19.7 26 18C28.5 16.3 30.5 19.2 32.5 18"
+                        stroke="#FF6B1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <path class="burger-part burger-bun-bottom"
+                        d="M5.5 23H30.5C30.5 26.2 27.8 28 24 28H12C8.2 28 5.5 26.2 5.5 23Z" stroke="currentColor"
+                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
         </div>
+
+        <nav class="mobile-drawer" id="mobile-drawer" aria-label="Menú móvil">
+            <ul>
+                <li><a href="#inicio" class="mobile-link">Inicio</a></li>
+                <li><a href="#menu-oficial" class="mobile-link">Nuestro Menú</a></li>
+                <li><a href="#nosotros" class="mobile-link">Conócenos</a></li>
+                <li><a href="#galeria" class="mobile-link">Galería</a></li>
+                <li><a href="#eventos" class="mobile-link">Eventos</a></li>
+                <li><a href="#ubicacion" class="mobile-link">Ubicación y Horarios</a></li>
+                <li class="drawer-cta-item">
+                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20hacer%20un%20pedido%20ahora%20mismo"
+                        target="_blank" rel="noopener noreferrer" class="btn-primary mobile-cta glow-effect">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Pide Ahora Mismo
+                    </a>
+                </li>
+            </ul>
+        </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section id="inicio" class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-overlay-dark"></div>
-
-        <!-- Lluvia de Doodles Vivos, Grandes y sin opacidad -->
-        <div class="falling-doodles">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-            <img src="./assets/doodle-hamburguesa.png" class="doodle" alt="doodle">
-        </div>
-
-        <!-- Fuego Mejorado -->
-        <div class="new-fire fire-tl">
-            <div class="f-layer f-outer"></div>
-            <div class="f-layer f-mid"></div>
-            <div class="f-layer f-inner"></div>
-            <div class="f-sparks">
-                <span></span><span></span><span></span><span></span>
+    <main>
+        <!-- Hero Section: Fondo Negro Puro + Efecto de Fuego sin puntos ni botones de imagen -->
+        <section id="inicio" class="hero">
+            <!-- Efecto de fuego tenue en la base (rojo, naranja y amarillo) -->
+            <div class="hero-fire-effect" aria-hidden="true">
+                <div class="fire-flame-layer flame-red"></div>
+                <div class="fire-flame-layer flame-orange"></div>
+                <div class="fire-flame-layer flame-yellow"></div>
             </div>
-        </div>
 
-        <div class="new-fire fire-br">
-            <div class="f-layer f-outer"></div>
-            <div class="f-layer f-mid"></div>
-            <div class="f-layer f-inner"></div>
-            <div class="f-sparks">
-                <span></span><span></span><span></span><span></span>
+            <!-- Chispas ascendentes de fuego -->
+            <div class="embers-container" aria-hidden="true">
+                <span class="ember"></span><span class="ember"></span><span class="ember"></span>
+                <span class="ember"></span><span class="ember"></span><span class="ember"></span>
+                <span class="ember"></span><span class="ember"></span>
             </div>
-        </div>
 
-        <!-- NUEVO Carrusel de Cartas Centrado -->
-        <div class="hero-carousel">
-            <!-- Asignamos la clase "active" a la primera para que empiece viéndose -->
-            <img src="./assets/carrusel-alitas.png" class="carousel-slide active" alt="Alitas Dival">
-            <img src="./assets/carrusel-hamburguesa.png" class="carousel-slide" alt="Hamburguesa Dival">
+            <!-- Recuadro de Redes Sociales en Columna y Arriba -->
+            <aside class="hero-social-box" aria-label="Redes sociales de Alitas Dival">
+                <a href="https://www.facebook.com/alitasdival" target="_blank" rel="noopener noreferrer"
+                    class="social-box-btn fb-btn" aria-label="Síguenos en Facebook" title="Facebook">
+                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                </a>
+                <span class="social-box-divider" aria-hidden="true"></span>
+                <a href="https://www.instagram.com/alitas_dival/?hl=en" target="_blank" rel="noopener noreferrer"
+                    class="social-box-btn ig-btn" aria-label="Síguenos en Instagram" title="Instagram">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                </a>
+            </aside>
 
-        </div>
+            <div class="container hero-container">
+                <!-- Insignia de Reseñas pegada arriba de SABOR CELESTIAL -->
+                <a href="#ubicacion" class="location-rating-badge reveal fade-up"
+                    aria-label="Calificación 4.9 de 5 en San Felipe de Jesús, CDMX">
+                    <span class="badge-stars" aria-hidden="true">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </span>
+                    <span class="badge-score">4.9/5</span>
+                    <span class="badge-divider" aria-hidden="true">•</span>
+                    <span class="badge-place"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> San Felipe de
+                        Jesús, CDMX</span>
+                </a>
 
-        <div class="container hero-container">
-            <div class="hero-content">
+                <!-- Título Amarillo con Alas sin generar hueco vertical -->
+                <div class="celestial-title-wrapper reveal fade-up delay-1" id="celestial-title-box">
+                    <div class="celestial-halo" aria-hidden="true"></div>
 
-                <div class="experience-badge reveal fade-left">
-                    <i class="fas fa-fire"></i> <span>Más de 10 años de experiencia</span>
-                </div>
-
-                <h1 class="reveal fade-left delay-1">EL VERDADERO SABOR<br><span class="text-primary-color">DE LAS
-                        ALITAS</span></h1>
-                <p class="subtitle reveal fade-left delay-2">Crujientes, jugosas y bañadas en nuestras exclusivas salsas
-                    secretas.</p>
-
-                <div class="rating reveal fade-left delay-3">
-                    <div class="stars">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                            class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <div class="wing-flight-wrapper wing-flight-left" id="wing-flight-left" aria-hidden="true">
+                        <img src="./assets/ala-izquierda.png" alt="" class="celestial-wing-img wing-left" width="175"
+                            height="145" onerror="this.onerror=null; this.src='./assets/carrusel-alitas.png';">
                     </div>
-                    <span>4.9/5 (Reseñas verificadas)</span>
+
+                    <h1 class="hero-title">
+                        SABOR <span class="hero-title-highlight">CELESTIAL</span>
+                    </h1>
+
+                    <div class="wing-flight-wrapper wing-flight-right" id="wing-flight-right" aria-hidden="true">
+                        <img src="./assets/ala-derecha.png" alt="" class="celestial-wing-img wing-right" width="175"
+                            height="145" onerror="this.onerror=null; this.src='./assets/carrusel-alitas.png';">
+                    </div>
                 </div>
 
-                <div class="hero-buttons reveal fade-left delay-4">
-                    <a href="#ubicacion" class="btn-secondary">
-                        <i class="fas fa-map-marker-alt"></i> <span>Visítanos</span>
+                <!-- Imagen Intercambiable (sin botones indicadores) -->
+                <div class="hero-showcase reveal fade-up delay-2">
+                    <div class="hero-dish-aura" aria-hidden="true"></div>
+                    <div class="hero-carousel" id="hero-carousel" role="button" tabindex="0"
+                        aria-label="Cambiar platillo destacado">
+                        <img src="./assets/hamburguesas-fondo.png" class="carousel-slide active"
+                            alt="Alitas Dival bañadas en salsa especial" width="520" height="390" fetchpriority="high">
+                        <img src="./assets/alitas-fondo.png" class="carousel-slide"
+                            alt="Hamburguesa jugosa al grill Alitas Dival" width="520" height="390" decoding="async">
+                    </div>
+                </div>
+
+                <!-- Botones ORDENAR y VER MENÚ bien cerca de la imagen para que todo quepa en pantalla -->
+                <div class="hero-buttons reveal fade-up delay-3">
+                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20ordenar%20mi%20pedido"
+                        target="_blank" rel="noopener noreferrer" class="btn-primary glow-effect">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> <span>ORDENAR</span>
                     </a>
-                    <a href="#menu-oficial" class="btn-primary glow-effect">
-                        <span>Ver Menú</span> <i class="fas fa-book-open"></i>
+                    <a href="#menu-oficial" class="btn-hero-glass">
+                        <i class="fas fa-utensils" aria-hidden="true"></i> <span>VER MENÚ</span>
                     </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cinta Carrusel Infinito Continuo (incluye Rappi y DiDi Food) -->
+        <div class="flavor-marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <span><i class="fas fa-crown"></i> SABOR CELESTIAL</span>
+                    <span><i class="fas fa-fire"></i> ALITAS CRUJIENTES</span>
+                    <span><i class="fas fa-hamburger"></i> HAMBURGUESAS AL GRILL</span>
+                    <span><i class="fas fa-motorcycle"></i> PIDE EN DIDI FOOD Y RAPPI</span>
+                    <span><i class="fab fa-whatsapp"></i> PEDIDOS POR WHATSAPP</span>
+                </div>
+                <div class="marquee-group">
+                    <span><i class="fas fa-crown"></i> SABOR CELESTIAL</span>
+                    <span><i class="fas fa-fire"></i> ALITAS CRUJIENTES</span>
+                    <span><i class="fas fa-hamburger"></i> HAMBURGUESAS AL GRILL</span>
+                    <span><i class="fas fa-motorcycle"></i> PIDE EN DIDI FOOD Y RAPPI</span>
+                    <span><i class="fab fa-whatsapp"></i> PEDIDOS POR WHATSAPP</span>
+                </div>
+                <div class="marquee-group">
+                    <span><i class="fas fa-crown"></i> SABOR CELESTIAL</span>
+                    <span><i class="fas fa-fire"></i> ALITAS CRUJIENTES</span>
+                    <span><i class="fas fa-hamburger"></i> HAMBURGUESAS AL GRILL</span>
+                    <span><i class="fas fa-motorcycle"></i> PIDE EN DIDI FOOD Y RAPPI</span>
+                    <span><i class="fab fa-whatsapp"></i> PEDIDOS POR WHATSAPP</span>
+                </div>
+                <div class="marquee-group">
+                    <span><i class="fas fa-crown"></i> SABOR CELESTIAL</span>
+                    <span><i class="fas fa-fire"></i> ALITAS CRUJIENTES</span>
+                    <span><i class="fas fa-hamburger"></i> HAMBURGUESAS AL GRILL</span>
+                    <span><i class="fas fa-motorcycle"></i> PIDE EN DIDI FOOD Y RAPPI</span>
+                    <span><i class="fab fa-whatsapp"></i> PEDIDOS POR WHATSAPP</span>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Sección Menú Oficial -->
-    <section id="menu-oficial" class="section white-bg light-section">
-        <div class="container">
-            <div class="section-title reveal fade-up">
-                <span class="pre-title">Lo que preparamos para ti</span>
-                <h2>NUESTRO MENÚ</h2>
-                <div class="separator"></div>
-                <p>Elige tu antojo favorito. Preparado al momento con ingredientes frescos.</p>
-            </div>
+        <!-- Sección Menú Oficial -->
+        <section id="menu-oficial" class="section beige-section">
+            <div class="container">
+                <div class="section-title reveal fade-up">
+                    <span class="pre-title">Preparado al momento</span>
+                    <h2>NUESTRO MENÚ</h2>
+                    <div class="separator"></div>
+                    <p>Ingredientes frescos, porciones generosas y el sazón casero que nos distingue desde 2015.
+                        También disponibles en <strong>DiDi Food</strong> y <strong>Rappi</strong>.</p>
+                </div>
 
-            <div class="menu-dropdown-section reveal fade-up delay-1">
-                <button id="toggle-menu-btn" class="btn-primary btn-large glow-effect">
-                    Ver Menú Original <i class="fas fa-chevron-down"></i>
-                </button>
+                <div class="menu-controls reveal fade-up delay-1">
+                    <div class="menu-filters" role="tablist" aria-label="Filtrar platillos">
+                        <button type="button" class="filter-btn active" data-filter="all" role="tab"
+                            aria-selected="true">Todo</button>
+                        <button type="button" class="filter-btn" data-filter="snacks" role="tab"
+                            aria-selected="false">Alitas y Snacks</button>
+                        <button type="button" class="filter-btn" data-filter="hamburguesas" role="tab"
+                            aria-selected="false">Hamburguesas</button>
+                    </div>
+
+                    <button type="button" id="toggle-menu-btn" class="btn-orange-outline" aria-expanded="false">
+                        <i class="fas fa-image" aria-hidden="true"></i> <span>Carta Original</span> <i
+                            class="fas fa-chevron-down chevron-icon" aria-hidden="true"></i>
+                    </button>
+                </div>
+
                 <div id="menu-dropdown-content" class="menu-dropdown-content">
-                    <img src="./assets/AlitasDivalLogo.png" alt="Menú Oficial Alitas Dival" class="real-menu-img">
-                    <div class="menu-action mt-20">
-                        <a href="./assets/AlitasDivalLogo.png" download="Menu-Alitas-Dival" class="btn-outline">
-                            <i class="fas fa-file-download"></i> Descargar Imagen
+                    <div class="menu-sheet-wrapper">
+                        <img src="./assets/AlitasDivalLogo.png" alt="Menú Oficial Alitas Dival" class="real-menu-img"
+                            loading="lazy" width="720" height="720">
+                        <div class="menu-action mt-20">
+                            <a href="./assets/AlitasDivalLogo.png" download="Menu-Alitas-Dival" class="btn-primary">
+                                <i class="fas fa-file-download" aria-hidden="true"></i> Descargar Carta
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoría: Especialidades y Snacks -->
+                <div class="menu-category-block" data-category="snacks">
+                    <div class="category-header reveal fade-up">
+                        <h3 class="category-title">Alitas y Snacks</h3>
+                        <span class="category-note">Bañadas al instante en tu salsa favorita</span>
+                    </div>
+
+                    <div class="menu-grid">
+                        <article class="food-card featured-card reveal fade-up">
+                            <div class="food-media">
+                                <span class="food-badge fire"><i class="fas fa-fire"></i> Favorita</span>
+                                <span class="food-price">$100</span>
+                                <img src="./assets/AlitasConPapas.png" alt="Alitas con Papas" width="400" height="250"
+                                    loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Alitas con Papas</h4>
+                                <p>Crujientes por fuera, jugosas por dentro, bañadas en tu salsa favorita con papas a la
+                                    francesa.</p>
+                                <div class="food-actions">
+                                    <span class="meta-tag">Especialidad</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20unas%20Alitas%20con%20Papas"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up delay-1">
+                            <div class="food-media">
+                                <span class="food-price">$125</span>
+                                <img src="./assets/Alambre.jpg" alt="Alambre" width="400" height="250" loading="lazy"
+                                    decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Alambre</h4>
+                                <p>Carne asada, pimientos frescos, cebolla, tocino dorado y abundante queso gratinado.
+                                </p>
+                                <div class="food-actions">
+                                    <span class="meta-tag">Para compartir</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20un%20Alambre"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up delay-2">
+                            <div class="food-media">
+                                <span class="food-price">$65</span>
+                                <img src="./assets/OrdenHotDogs.png" alt="Orden Hot-Dogs (3)" width="400" height="250"
+                                    loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Orden Hot-Dogs (3)</h4>
+                                <p>Tres hot-dogs preparados al momento con tocino, jitomate, cebolla y aderezos.</p>
+                                <div class="food-actions">
+                                    <span class="meta-tag">3 Piezas</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20una%20Orden%20de%20Hot-Dogs"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up">
+                            <div class="food-media">
+                                <span class="food-price">$65</span>
+                                <img src="./assets/Salchipulpos.png" alt="Salchipulpos" width="400" height="250"
+                                    loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1625938146369-adc83368bda7?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Salchipulpos</h4>
+                                <p>Doraditos al punto servidos sobre una cama de papas a la francesa crujientes.</p>
+                                <div class="food-actions">
+                                    <span class="meta-tag">Snack</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20unos%20Salchipulpos"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up delay-1">
+                            <div class="food-media">
+                                <span class="food-price">$60</span>
+                                <img src="./assets/PapasFrancesa.jpg" alt="Papas a la Francesa" width="400" height="250"
+                                    loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1573080496499-9740f9f38f17?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Papas a la Francesa</h4>
+                                <p>Porción generosa de papas doradas y crujientes recién salidas de la freidora.</p>
+                                <div class="food-actions">
+                                    <span class="meta-tag">Clásico</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20unas%20Papas%20a%20la%20Francesa"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up delay-2">
+                            <div class="food-media">
+                                <span class="food-price">$55</span>
+                                <img src="./assets/Quesocarne.jpg" alt="Quesocarne" width="400" height="250"
+                                    loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1615719413546-198b25453f85?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Quesocarne</h4>
+                                <p>Tortilla dorada al comal rellena de carne sazonada y queso derretido.</p>
+                                <div class="food-actions">
+                                    <span class="meta-tag">Antojo</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20un%20Quesocarne"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up">
+                            <div class="food-media">
+                                <span class="food-price">$45</span>
+                                <img src="./assets/Sincronizada.png" alt="Sincronizada" width="400" height="250"
+                                    loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Sincronizada</h4>
+                                <p>Doble tortilla de harina doradita con jamón de pierna y queso fundido.</p>
+                                <div class="food-actions">
+                                    <span class="meta-tag">Ligero</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20una%20Sincronizada"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up delay-1">
+                            <div class="food-media">
+                                <span class="food-price">$45</span>
+                                <img src="./assets/Nuggets.png" alt="Nuggets" width="400" height="250" loading="lazy"
+                                    decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Nuggets</h4>
+                                <p>Trozos de pechuga de pollo empanizados y dorados al instante.</p>
+                                <div class="food-actions">
+                                    <span class="meta-tag">Snack</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20unos%20Nuggets"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up delay-2">
+                            <div class="food-media">
+                                <span class="food-price">$45</span>
+                                <img src="./assets/PlatanosFritos.png" alt="Plátanos Fritos" width="400" height="250"
+                                    loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1604467715878-83e57e8bc129?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Plátanos Fritos</h4>
+                                <p>Plátano macho dulce frito al punto, ideal para cerrar con un toque dulce.</p>
+                                <div class="food-actions">
+                                    <span class="meta-tag">Dulce</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20unos%20Pl%C3%A1tanos%20Fritos"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up">
+                            <div class="food-media">
+                                <span class="food-price">$30</span>
+                                <img src="./assets/HotDog.jpg" alt="Hot-Dog Individual" width="400" height="250"
+                                    loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Hot-Dog Individual</h4>
+                                <p>Preparado al estilo clásico con tocino crujiente, jitomate y cebolla.</p>
+                                <div class="food-actions">
+                                    <span class="meta-tag">Individual</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20un%20Hot-Dog"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Categoría: Hamburguesas -->
+                <div class="menu-category-block" data-category="hamburguesas">
+                    <div class="category-header reveal fade-up mt-60">
+                        <h3 class="category-title">Hamburguesas al Grill</h3>
+                        <span class="category-note">Hazla combo: <strong>+$25 con papas a la francesa</strong></span>
+                    </div>
+
+                    <div class="menu-grid">
+                        <article class="food-card reveal fade-up">
+                            <div class="food-media">
+                                <span class="food-price">$65</span>
+                                <img src="./assets/HamburguesaSencilla.png" alt="Hamburguesa Sencilla" width="400"
+                                    height="250" loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Hamburguesa Sencilla</h4>
+                                <p>Carne jugosa a la plancha, queso amarillo fundido, lechuga fresca, jitomate y
+                                    cebolla.</p>
+                                <div class="food-actions">
+                                    <span class="addon-tag">+ $25 con papas</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20una%20Hamburguesa%20Sencilla"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up delay-1">
+                            <div class="food-media">
+                                <span class="food-price">$70</span>
+                                <img src="./assets/HamburguesaDobleQueso.png" alt="Hamburguesa Doble Queso" width="400"
+                                    height="250" loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Hamburguesa Doble Queso</h4>
+                                <p>Doble porción de queso cremoso derretido sobre carne sazonada al grill.</p>
+                                <div class="food-actions">
+                                    <span class="addon-tag">+ $25 con papas</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20una%20Hamburguesa%20Doble%20Queso"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card featured-card reveal fade-up delay-2">
+                            <div class="food-media">
+                                <span class="food-badge">Popular</span>
+                                <span class="food-price">$85</span>
+                                <img src="./assets/HamburguesaHawaiana.png" alt="Hamburguesa Hawaiana" width="400"
+                                    height="250" loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Hamburguesa Hawaiana</h4>
+                                <p>Carne al grill, piña asada caramelizada, jamón dorado y queso gratinado.</p>
+                                <div class="food-actions">
+                                    <span class="addon-tag">+ $25 con papas</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20una%20Hamburguesa%20Hawaiana"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up">
+                            <div class="food-media">
+                                <span class="food-price">$85</span>
+                                <img src="./assets/Salchiburger.png" alt="Salchiburger" width="400" height="250"
+                                    loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1594212848237-3d6ce4e101bd?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Salchiburger</h4>
+                                <p>Combinación especial de carne de res, salchicha asada y queso fundido.</p>
+                                <div class="food-actions">
+                                    <span class="addon-tag">+ $25 con papas</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20una%20Salchiburger"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="food-card reveal fade-up delay-1">
+                            <div class="food-media">
+                                <span class="food-price">$85</span>
+                                <img src="./assets/Polloburger.png" alt="Hamburguesa de Pollo" width="400" height="250"
+                                    loading="lazy" decoding="async"
+                                    onerror="this.src='https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <div class="food-body">
+                                <h4>Hamburguesa de Pollo</h4>
+                                <p>Pechuga de pollo empanizada súper crujiente con aderezo especial de la casa.</p>
+                                <div class="food-actions">
+                                    <span class="addon-tag">+ $25 con papas</span>
+                                    <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20pedir%20una%20Hamburguesa%20de%20Pollo"
+                                        target="_blank" rel="noopener noreferrer" class="order-pill">
+                                        Ordenar <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Conócenos -->
+        <section id="nosotros" class="section dark-noir-bg">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content reveal fade-up">
+                        <span class="pre-title">Conócenos</span>
+                        <h2>MÁS DE 10 AÑOS CREANDO UN <span class="text-gradient-fire">SABOR CELESTIAL</span></h2>
+                        <p>Desde 2015 en el corazón de San Felipe de Jesús, <strong>Alitas Dival</strong> nació con una
+                            misión clara: servir comida rápida con auténtico sazón casero, porciones bien servidas y
+                            precios justos.</p>
+                        <p>Cada orden de alitas, cada hamburguesa al grill y cada salsa se preparan al momento para
+                            garantizar frescura, textura crujiente y un sabor inolvidable. Pide directo por WhatsApp o
+                            encuéntranos en <strong>DiDi Food</strong> y <strong>Rappi</strong>.</p>
+
+                        <div class="about-stats">
+                            <div class="stat-box">
+                                <span class="stat-number" data-target="10" data-prefix="+" data-decimals="0">+10</span>
+                                <span class="stat-label">Años de tradición</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number" data-target="100" data-suffix="%"
+                                    data-decimals="0">100%</span>
+                                <span class="stat-label">Al momento</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number" data-target="4.9" data-suffix="★"
+                                    data-decimals="1">4.9★</span>
+                                <span class="stat-label">Calificación</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-cards reveal fade-up delay-1">
+                        <div class="pillar-card">
+                            <div class="pillar-icon"><i class="fas fa-fire" aria-hidden="true"></i></div>
+                            <div>
+                                <h4>Salsas de la Casa</h4>
+                                <p>Recetas propias equilibradas entre dulzor, acidez y el toque exacto de picor.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-icon"><i class="fas fa-award" aria-hidden="true"></i></div>
+                            <div>
+                                <h4>Calidad e Higiene</h4>
+                                <p>Insumos seleccionados diariamente y preparación cuidadosa en cada pedido.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-icon"><i class="fas fa-motorcycle" aria-hidden="true"></i></div>
+                            <div>
+                                <h4>WhatsApp, DiDi Food y Rappi</h4>
+                                <p>Ordena directo con nosotros o desde tus apps favoritas para recibir hasta la puerta
+                                    de tu casa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Galería: Bento Box Cuadrada -->
+        <section id="galeria" class="section beige-section">
+            <div class="container">
+                <div class="section-title reveal fade-up">
+                    <span class="pre-title">Antojo Visual</span>
+                    <h2>GALERÍA DE PLATILLOS</h2>
+                    <div class="separator"></div>
+                    <p>Toca cualquier fotografía de nuestro Bento Grid para verla en pantalla completa.</p>
+                </div>
+
+                <div class="bento-dishes-grid">
+                    <div class="gallery-item bento-item bento-hero reveal fade-up" tabindex="0" role="button"
+                        aria-label="Ampliar foto de Alitas">
+                        <img src="./assets/AlasSpecial.jpg" alt="Alitas bañadas en salsa especial" width="600"
+                            height="600" loading="lazy" decoding="async"
+                            onerror="this.src='https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=700&q=80'">
+                        <div class="gallery-overlay pointer-none">
+                            <div class="overlay-content">
+                                <span class="zoom-badge"><i class="fas fa-expand"></i></span>
+                                <h4>ALITAS</h4>
+                                <p>Salsas de la casa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item bento-item bento-sq reveal fade-up delay-1" tabindex="0" role="button"
+                        aria-label="Ampliar foto de Hamburguesas">
+                        <img src="./assets/HamburguesasSpecial.jpg" alt="Hamburguesas al grill" width="500" height="500"
+                            loading="lazy" decoding="async"
+                            onerror="this.src='https://images.unsplash.com/photo-1627662056157-5eeb5bd1989f?auto=format&fit=crop&w=700&q=80'">
+                        <div class="gallery-overlay pointer-none">
+                            <div class="overlay-content">
+                                <span class="zoom-badge"><i class="fas fa-expand"></i></span>
+                                <h4>BURGERS</h4>
+                                <p>Al grill</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item bento-item bento-sq reveal fade-up delay-2" tabindex="0" role="button"
+                        aria-label="Ampliar foto de Alambre">
+                        <img src="./assets/AlambreSpecial.jpg" alt="Alambre con queso gratinado" width="500"
+                            height="500" loading="lazy" decoding="async"
+                            onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80'">
+                        <div class="gallery-overlay pointer-none">
+                            <div class="overlay-content">
+                                <span class="zoom-badge"><i class="fas fa-expand"></i></span>
+                                <h4>ALAMBRE</h4>
+                                <p>Gratinado</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item bento-item bento-wide reveal fade-up" tabindex="0" role="button"
+                        aria-label="Ampliar foto de Triple Sabor">
+                        <img src="./assets/Paquete3.jpg" alt="Paquete triple sabor" width="600" height="300"
+                            loading="lazy" decoding="async"
+                            onerror="this.src='https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=700&q=80'">
+                        <div class="gallery-overlay pointer-none">
+                            <div class="overlay-content">
+                                <span class="zoom-badge"><i class="fas fa-expand"></i></span>
+                                <h4>TRIPLE SABOR</h4>
+                                <p>Combina tus salsas favoritas</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item bento-item bento-wide reveal fade-up delay-1" tabindex="0" role="button"
+                        aria-label="Ampliar foto de Papas Especiales">
+                        <img src="./assets/Especialidades.jpg" alt="Papas especiales preparadas" width="600"
+                            height="300" loading="lazy" decoding="async"
+                            onerror="this.src='https://images.unsplash.com/photo-1573080496499-9740f9f38f17?auto=format&fit=crop&w=700&q=80'">
+                        <div class="gallery-overlay pointer-none">
+                            <div class="overlay-content">
+                                <span class="zoom-badge"><i class="fas fa-expand"></i></span>
+                                <h4>PAPAS ESPECIALES</h4>
+                                <p>Crujientes y sazonadas</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item bento-item bento-wide reveal fade-up delay-2" tabindex="0" role="button"
+                        aria-label="Ampliar foto de Paquete Pa Llenar">
+                        <img src="./assets/PaLlenar.jpg" alt="Paquete Pa Llenar" width="600" height="300" loading="lazy"
+                            decoding="async"
+                            onerror="this.src='https://images.unsplash.com/photo-1573080496499-9740f9f38f17?auto=format&fit=crop&w=700&q=80'">
+                        <div class="gallery-overlay pointer-none">
+                            <div class="overlay-content">
+                                <span class="zoom-badge"><i class="fas fa-expand"></i></span>
+                                <h4>PA' LLENAR</h4>
+                                <p>Combos para toda la familia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Eventos + Bento Box Grid de la Empresa -->
+        <section id="eventos" class="section event-bg">
+            <div class="event-overlay" aria-hidden="true"></div>
+            <div class="container relative-z">
+                <div class="events-bento-layout">
+                    <div class="event-card reveal fade-up">
+                        <span class="pre-title">Servicio Especial</span>
+                        <h2>¿TIENES UN EVENTO?</h2>
+                        <h3>Nosotros ponemos el sabor.</h3>
+                        <p>Ofrecemos servicio de catering y pedidos por volumen para tus fiestas, reuniones familiares o
+                            eventos corporativos. Disfruta de la máxima calidad sin preocuparte por cocinar.</p>
+
+                        <ul class="event-features">
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Paquetes 100%
+                                    personalizados
+                                    a tu presupuesto</span></li>
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Entregas puntuales,
+                                    calientes y seguras</span></li>
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> <span>Calidad e higiene
+                                    garantizada en cada orden</span></li>
+                        </ul>
+
+                        <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20me%20interesa%20cotizar%20un%20paquete%20para%20un%20evento"
+                            target="_blank" rel="noopener noreferrer" class="btn-primary glow-effect">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Cotizar Mi Evento
                         </a>
                     </div>
-                </div>
-            </div>
 
-            <!-- Categoría: Hamburguesas -->
-            <h3 class="category-title reveal fade-up mt-60">Hamburguesas</h3>
-            <div class="menu-list-grid">
-                <div class="menu-item-card reveal fade-up">
-                    <div class="item-img-side">
-                        <img src="./assets/HamburguesaSencilla.png" alt="Hamburguesa Sencilla"
-                            onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Hamburguesa Sencilla</h4>
-                        <div class="price-row"><span class="price">$60</span><span class="addon-badge">+ $25 con
-                                papas</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up delay-1">
-                    <div class="item-img-side">
-                        <img src="./assets/HamburguesaDobleQueso.png" alt="Hamburguesa Doble Queso"
-                            onerror="this.src='https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Hamburguesa Doble Queso</h4>
-                        <div class="price-row"><span class="price">$65</span><span class="addon-badge">+ $25 con
-                                papas</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up delay-2">
-                    <div class="item-img-side">
-                        <img src="./assets/HamburguesaHawaiana.png" alt="Hamburguesa Hawaiana"
-                            onerror="this.src='https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Hamburguesa Hawaiana</h4>
-                        <div class="price-row"><span class="price">$80</span><span class="addon-badge">+ $25 con
-                                papas</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up">
-                    <div class="item-img-side">
-                        <img src="./assets/Salchiburger.png" alt="Salchiburger"
-                            onerror="this.src='https://images.unsplash.com/photo-1594212848237-3d6ce4e101bd?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Salchiburger</h4>
-                        <div class="price-row"><span class="price">$80</span><span class="addon-badge">+ $25 con
-                                papas</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up delay-1">
-                    <div class="item-img-side">
-                        <img src="./assets/Polloburger.png" alt="Hamburguesa de Pollo"
-                            onerror="this.src='https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Hamburguesa de Pollo</h4>
-                        <div class="price-row"><span class="price">$80</span><span class="addon-badge">+ $25 con
-                                papas</span></div>
-                    </div>
-                </div>
-            </div>
+                    <div class="company-bento-grid reveal fade-up delay-1"
+                        aria-label="Galería de la empresa Alitas Dival">
+                        <div class="gallery-item company-bento-card company-bento-main" tabindex="0" role="button"
+                            aria-label="Ampliar foto de Alitas Dival en acción">
+                            <img src="./assets/Picsart_26-06-16_23-15-49-501.jpg"
+                                alt="Alitas Dival preparación y servicio para eventos" width="600" height="600"
+                                loading="lazy" decoding="async"
+                                onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80'">
+                            <div class="company-badge-top"><i class="fas fa-store"></i> Nuestra Cocina</div>
+                            <div class="gallery-overlay pointer-none">
+                                <div class="overlay-content">
+                                    <h4>ALITAS DIVAL</h4>
+                                    <p>Pasión por el sabor desde 2015</p>
+                                </div>
+                            </div>
+                        </div>
 
-            <!-- Categoría: Antojos y Snacks -->
-            <h3 class="category-title reveal fade-up mt-60">Especialidades y Snacks</h3>
-            <div class="menu-list-grid">
-                <div class="menu-item-card reveal fade-up">
-                    <div class="item-img-side">
-                        <img src="./assets/AlitasConPapas.png" alt="Alitas con Papas"
-                            onerror="this.src='https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Alitas con Papas</h4>
-                        <div class="price-row"><span class="price">$90</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up delay-1">
-                    <div class="item-img-side">
-                        <img src="./assets/Alambre.jpg" alt="Alambre"
-                            onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Alambre</h4>
-                        <div class="price-row"><span class="price">$115</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up delay-2">
-                    <div class="item-img-side">
-                        <img src="./assets/OrdenHotDogs.png" alt="Orden Hot-Dogs (3)"
-                            onerror="this.src='https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Orden Hot-Dogs (3)</h4>
-                        <div class="price-row"><span class="price">$60</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up">
-                    <div class="item-img-side">
-                        <img src="./assets/Salchipulpos.png" alt="Salchipulpos"
-                            onerror="this.src='https://images.unsplash.com/photo-1625938146369-adc83368bda7?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Salchipulpos</h4>
-                        <div class="price-row"><span class="price">$60</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up delay-1">
-                    <div class="item-img-side">
-                        <img src="./assets/PapasFrancesa.jpg" alt="Papas a la Francesa"
-                            onerror="this.src='https://images.unsplash.com/photo-1573080496499-9740f9f38f17?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Papas a la Francesa</h4>
-                        <div class="price-row"><span class="price">$55</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up delay-2">
-                    <div class="item-img-side">
-                        <img src="./assets/Quesocarne.jpg" alt="Quesocarne"
-                            onerror="this.src='https://images.unsplash.com/photo-1615719413546-198b25453f85?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Quesocarne</h4>
-                        <div class="price-row"><span class="price">$50</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up">
-                    <div class="item-img-side">
-                        <img src="./assets/Sincronizada.png" alt="Sincronizada"
-                            onerror="this.src='https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Sincronizada</h4>
-                        <div class="price-row"><span class="price">$40</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up delay-1">
-                    <div class="item-img-side">
-                        <img src="./assets/Nuggets.png" alt="Nuggets"
-                            onerror="this.src='https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Nuggets</h4>
-                        <div class="price-row"><span class="price">$40</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up delay-2">
-                    <div class="item-img-side">
-                        <img src="./assets/PlatanosFritos.png" alt="Plátanos Fritos"
-                            onerror="this.src='https://images.unsplash.com/photo-1604467715878-83e57e8bc129?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Plátanos Fritos</h4>
-                        <div class="price-row"><span class="price">$40</span></div>
-                    </div>
-                </div>
-                <div class="menu-item-card reveal fade-up">
-                    <div class="item-img-side">
-                        <img src="./assets/HotDog.jpg" alt="Hot-Dog"
-                            onerror="this.src='https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=300&q=80'">
-                        <div class="img-gradient-blend"></div>
-                    </div>
-                    <div class="item-info-side">
-                        <h4>Hot-Dog</h4>
-                        <div class="price-row"><span class="price">$25</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                        <div class="gallery-item company-bento-card company-bento-sq" tabindex="0" role="button"
+                            aria-label="Ampliar foto de Charolas para Eventos">
+                            <img src="./assets/PaLlenar.jpg" alt="Charolas familiares y paquetes para eventos"
+                                width="400" height="400" loading="lazy" decoding="async"
+                                onerror="this.src='https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=500&q=80'">
+                            <div class="gallery-overlay pointer-none">
+                                <div class="overlay-content">
+                                    <h4>CHAROLAS</h4>
+                                    <p>Para fiestas</p>
+                                </div>
+                            </div>
+                        </div>
 
-    <!-- Sección Galería -->
-    <section id="galeria" class="section black-bg">
-        <div class="container">
-            <div class="section-title reveal fade-up">
-                <span class="pre-title">Los Favoritos</span>
-                <h2>GALERÍA DE PLATILLOS</h2>
-                <div class="separator"></div>
-            </div>
+                        <div class="gallery-item company-bento-card company-bento-sq" tabindex="0" role="button"
+                            aria-label="Ampliar foto de Sazón y Calidad">
+                            <img src="./assets/AlasSpecial.jpg" alt="Alitas recién bañadas en salsa de la casa"
+                                width="400" height="400" loading="lazy" decoding="async"
+                                onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80'">
+                            <div class="gallery-overlay pointer-none">
+                                <div class="overlay-content">
+                                    <h4>AL MOMENTO</h4>
+                                    <p>100% fresco</p>
+                                </div>
+                            </div>
+                        </div>
 
-            <div class="gallery-grid">
-                <div class="gallery-item reveal fade-up">
-                    <img src="./assets/AlasSpecial.jpg" alt="ALITAS" class="lightbox-trigger"
-                        onerror="this.src='https://images.unsplash.com/photo-1527477396000-e27163b481c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
-                    <div class="gallery-overlay pointer-none">
-                        <div class="overlay-content"><i class="fas fa-heart"></i>
-                            <h4>ALITAS</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="gallery-item reveal fade-up delay-1">
-                    <img src="./assets/HamburguesasSpecial.jpg" alt="HAMBURGUESAS" class="lightbox-trigger"
-                        onerror="this.src='https://images.unsplash.com/photo-1627662056157-5eeb5bd1989f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
-                    <div class="gallery-overlay pointer-none">
-                        <div class="overlay-content"><i class="fas fa-heart"></i>
-                            <h4>HAMBURGUESAS</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="gallery-item reveal fade-up delay-2">
-                    <img src="./assets/AlambreSpecial.jpg" alt="ALAMBRE" class="lightbox-trigger"
-                        onerror="this.src='https://images.unsplash.com/photo-1573080496499-9740f9f38f17?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
-                    <div class="gallery-overlay pointer-none">
-                        <div class="overlay-content"><i class="fas fa-heart"></i>
-                            <h4>ALAMBRE</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="gallery-item reveal fade-up">
-                    <img src="./assets/Paquete3.jpg" alt="3 SABORES" class="lightbox-trigger"
-                        onerror="this.src='https://images.unsplash.com/photo-1527477396000-e27163b481c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
-                    <div class="gallery-overlay pointer-none">
-                        <div class="overlay-content"><i class="fas fa-heart"></i>
-                            <h4>TRIPLE SABOR</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="gallery-item reveal fade-up delay-1">
-                    <img src="./assets/Especialidades.jpg" alt="ESPECIALIDADES" class="lightbox-trigger"
-                        onerror="this.src='https://images.unsplash.com/photo-1573080496499-9740f9f38f17?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
-                    <div class="gallery-overlay pointer-none">
-                        <div class="overlay-content"><i class="fas fa-heart"></i>
-                            <h4>PAPAS ESPECIALES</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="gallery-item reveal fade-up delay-2">
-                    <img src="./assets/PaLlenar.jpg" alt="LLENAR" class="lightbox-trigger"
-                        onerror="this.src='https://images.unsplash.com/photo-1573080496499-9740f9f38f17?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
-                    <div class="gallery-overlay pointer-none">
-                        <div class="overlay-content"><i class="fas fa-heart"></i>
-                            <h4>PA' LLENAR</h4>
+                        <div class="gallery-item company-bento-card company-bento-wide" tabindex="0" role="button"
+                            aria-label="Ampliar foto de Pedidos por Volumen">
+                            <img src="./assets/Paquete3.jpg" alt="Pedidos por volumen y catering Alitas Dival"
+                                width="600" height="300" loading="lazy" decoding="async"
+                                onerror="this.src='https://images.unsplash.com/photo-1573080496499-9740f9f38f17?auto=format&fit=crop&w=700&q=80'">
+                            <div class="gallery-overlay pointer-none">
+                                <div class="overlay-content">
+                                    <h4>PEDIDOS POR VOLUMEN</h4>
+                                    <p>Cotiza tu paquete a la medida</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Sección Eventos -->
-    <section id="eventos" class="section event-bg">
-        <div class="event-overlay"></div>
-        <div class="container relative-z">
-            <div class="event-card reveal fade-up">
-                <div class="event-content">
-                    <span class="pre-title">Servicio Especial</span>
-                    <h2>¿TIENES UN EVENTO?</h2>
-                    <h3>Nosotros ponemos el sabor.</h3>
-                    <p>Ofrecemos servicio de catering y pedidos por volumen para tus fiestas, reuniones o eventos
-                        corporativos. Disfruta de la máxima calidad sin preocuparte por cocinar.</p>
-
-                    <ul class="event-features">
-                        <li><i class="fas fa-check-circle"></i> <span>Paquetes 100% personalizados</span></li>
-                        <li><i class="fas fa-check-circle"></i> <span>Entregas puntuales y seguras</span></li>
-                        <li><i class="fas fa-check-circle"></i> <span>Calidad e higiene garantizada</span></li>
-                    </ul>
-
-                    <a href="https://wa.me/525513352909?text=Hola,%20me%20interesa%20cotizar%20para%20un%20evento"
-                        target="_blank" class="btn-primary glow-effect">
-                        <i class="fab fa-whatsapp"></i> Cotizar Mi Evento
-                    </a>
+        <!-- Sección Ubicación y Maps (incluye Rappi y DiDi Food) -->
+        <section id="ubicacion" class="section beige-alt-bg">
+            <div class="container">
+                <div class="section-title reveal fade-up">
+                    <span class="pre-title">Visítanos o Pide a Casa</span>
+                    <h2>ENCUÉNTRANOS</h2>
+                    <div class="separator"></div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Sección Ubicación y Maps -->
-    <section id="ubicacion" class="section black-bg">
-        <div class="container">
-            <div class="section-title reveal fade-up">
-                <span class="pre-title">Visítanos o Pide a Casa</span>
-                <h2>ENCUÉNTRANOS</h2>
-                <div class="separator"></div>
-            </div>
+                <div class="location-wrapper">
+                    <div class="location-info-grid reveal fade-up">
+                        <div class="info-card">
+                            <div class="icon-box"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
+                            <div class="info-text">
+                                <h4>Nuestra Ubicación</h4>
+                                <p>Atotonilco 1610, San Felipe de Jesús<br>Gustavo A. Madero, 07510<br>Ciudad de México,
+                                    CDMX</p>
+                            </div>
+                        </div>
 
-            <div class="location-wrapper">
-                <div class="location-info-grid reveal fade-left">
-                    <div class="info-card">
-                        <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
-                        <div class="info-text">
-                            <h4>Nuestra Ubicación</h4>
-                            <p>Atotonilco 1610, San Felipe de Jesús<br>Gustavo A. Madero, 07510<br>Ciudad de México,
-                                CDMX</p>
+                        <div class="info-card">
+                            <div class="icon-box"><i class="fas fa-motorcycle" aria-hidden="true"></i></div>
+                            <div class="info-text">
+                                <h4>Pedidos (Delivery, Apps & Pickup)</h4>
+                                <a href="tel:5574211364" class="phone-number">55 7421 1364</a>
+                                <a href="tel:5513352909" class="phone-number">55 1335 2909</a>
+                                <a href="tel:5652331762" class="phone-number">56 5233 1762</a>
+                                <div class="delivery-apps-row">
+                                    <span class="app-pill didi-pill"><i class="fas fa-shopping-bag"></i> DiDi
+                                        Food</span>
+                                    <span class="app-pill rappi-pill"><i class="fas fa-motorcycle"></i> Rappi</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="icon-box"><i class="fas fa-clock" aria-hidden="true"></i></div>
+                            <div class="info-text">
+                                <h4>Horario de Atención</h4>
+                                <p>Viernes, Sábados y Domingos</p>
+                                <p class="highlight-text">De 18:30 PM a 00:30 AM</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="info-card">
-                        <div class="icon-box"><i class="fas fa-motorcycle"></i></div>
-                        <div class="info-text">
-                            <h4>Pedidos (Delivery & Pickup)</h4>
-                            <p class="phone-number">55 7421 1364</p>
-                            <p class="phone-number">55 1335 2909</p>
-                            <p class="phone-number">56 5233 1762</p>
-                        </div>
-                    </div>
-                    <div class="info-card">
-                        <div class="icon-box"><i class="fas fa-clock"></i></div>
-                        <div class="info-text">
-                            <h4>Horario de Atención</h4>
-                            <p>Viernes, Sábados y Domingos</p>
-                            <p class="highlight-text">De 18:30 PM a 00:30 AM</p>
+
+                    <div class="location-map reveal fade-up delay-1">
+                        <div class="map-container">
+                            <iframe title="Mapa de ubicación de Alitas Dival en San Felipe de Jesús, CDMX"
+                                src="https://www.google.com/maps?q=ALITAS+DIVAL,+Atotonilco+1610,+San+Felipe+de+Jesús,+Gustavo+A.+Madero,+07510+Ciudad+de+México,+CDMX&output=embed"
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
                         </div>
                     </div>
                 </div>
-
-                <div class="location-map reveal fade-right">
-                    <div class="map-container">
-                        <iframe
-                            src="https://www.google.com/maps?q=ALITAS+DIVAL,+Atotonilco+1610,+San+Felipe+de+Jesús,+Gustavo+A.+Madero,+07510+Ciudad+de+México,+CDMX&output=embed"
-                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                    </div>
-                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
+    <!-- Footer Mejorado (Especialmente pulido en modo celular + Rappi & DiDi Food) -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
                     <div class="footer-logo">
-                        <img src="./assets/AlitasDivalLogo.png" alt="Logo Footer"
-                            onerror="this.src='/ALITASDIVAL/assets/AlitasDivalLogo.png'">
-                        <h2>Alitas Dival</h2>
+                        <img src="./assets/AlitasDivalLogo.png" alt="Logo Alitas Dival" loading="lazy" width="64"
+                            height="64">
+                        <div class="footer-logo-text">
+                            <h2>Alitas Dival</h2>
+                            <span class="footer-tagline">Sabor Celestial desde 2015</span>
+                        </div>
                     </div>
-                    <p>El mejor ambiente, el mejor sabor. Especialistas en alitas, hamburguesas y snacks para satisfacer
-                        tu antojo en la CDMX.</p>
+                    <p>El mejor ambiente y el sabor celestial en alitas, hamburguesas y snacks al norte de la CDMX.</p>
+
+                    <div class="footer-apps-box">
+                        <span class="footer-apps-label">Pide también en:</span>
+                        <div class="footer-apps-badges">
+                            <a href="https://wa.me/525513352909?text=Hola%20Alitas%20Dival,%20quiero%20hacer%20un%20pedido"
+                                target="_blank" rel="noopener noreferrer" class="footer-app-badge wa-app">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <span class="footer-app-badge didi-app">
+                                <i class="fas fa-shopping-bag"></i> DiDi Food
+                            </span>
+                            <span class="footer-app-badge rappi-app">
+                                <i class="fas fa-motorcycle"></i> Rappi
+                            </span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="footer-links">
-                    <h3>Enlaces Rápidos</h3>
+                    <h3>Navegación</h3>
                     <ul>
                         <li><a href="#inicio"><i class="fas fa-chevron-right"></i> Inicio</a></li>
                         <li><a href="#menu-oficial"><i class="fas fa-chevron-right"></i> Menú</a></li>
+                        <li><a href="#nosotros"><i class="fas fa-chevron-right"></i> Conócenos</a></li>
                         <li><a href="#galeria"><i class="fas fa-chevron-right"></i> Galería</a></li>
                         <li><a href="#eventos"><i class="fas fa-chevron-right"></i> Eventos</a></li>
+                        <li><a href="#ubicacion"><i class="fas fa-chevron-right"></i> Ubicación</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-social-section">
-                    <h3>Síguenos y Obten Promociones!</h3>
+                    <h3>Síguenos y Contáctanos</h3>
+                    <p class="footer-address-mini"><i class="fas fa-map-marker-alt"></i> Atotonilco 1610, San Felipe de
+                        Jesús, GAM, CDMX</p>
                     <div class="footer-social">
-                        <a href="https://www.facebook.com/alitasdival" aria-label="Facebook"><i
-                                class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/alitas_dival/?hl=en" aria-label="Instagram"><i
-                                class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/525513352909" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/alitasdival" target="_blank" rel="noopener noreferrer"
+                            aria-label="Facebook Alitas Dival">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/alitas_dival/?hl=en" target="_blank"
+                            rel="noopener noreferrer" aria-label="Instagram Alitas Dival">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/525513352909" target="_blank" rel="noopener noreferrer"
+                            aria-label="WhatsApp Alitas Dival">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -538,10 +992,17 @@
         </div>
     </footer>
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox">
-        <span class="lightbox-close">&times;</span>
-        <img class="lightbox-content" id="lightbox-img">
+    <!-- Lightbox con Navegación y Swipe Táctil -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imagen">
+        <button type="button" class="lightbox-close" aria-label="Cerrar visor">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" aria-label="Imagen anterior"><i
+                class="fas fa-chevron-left"></i></button>
+        <div class="lightbox-figure">
+            <img class="lightbox-content" id="lightbox-img" alt="">
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" aria-label="Imagen siguiente"><i
+                class="fas fa-chevron-right"></i></button>
     </div>
 
     <script src="script.js"></script>
