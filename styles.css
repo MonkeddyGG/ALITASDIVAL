@@ -2620,3 +2620,102 @@ img {
         right: 24px;
     }
 }
+
+/* ==========================================================================
+   AJUSTES DEL HERO EXCLUSIVOS PARA MÓVIL (NO AFECTA TABLET NI PC)
+   ========================================================================== */
+@media (max-width: 639px) {
+
+    /* 1. Posición vertical de TODO el bloque en celular */
+    .hero {
+        align-items: flex-start;
+        /* Opciones: flex-start (arriba), center (centrado), flex-end (abajo) */
+        padding-top: 105px;
+        /* Baja o sube este número para mover todo el bloque respecto al logo */
+        padding-bottom: 85px;
+    }
+
+    /* Desplazamiento fino opcional de todo el bloque junto (negativo = sube, positivo = baja) */
+    .hero-container {
+        transform: translateY(0px);
+    }
+
+    /* 2. Separación individual de cada elemento en celular */
+    .location-rating-badge {
+        margin-bottom: 10px;
+    }
+
+    .celestial-title-wrapper {
+        margin-bottom: 8px;
+        gap: 6px;
+        /* Distancia entre alas y texto */
+    }
+
+    .hero-title {
+        font-size: 2.85rem;
+        /* Tamaño del título "SABOR CELESTIAL" solo en móvil */
+    }
+
+    .hero-container .subtitle {
+        margin-bottom: 14px;
+    }
+
+    .hero-showcase {
+        margin-bottom: 18px;
+        /* Espacio entre la comida y los botones */
+    }
+
+    .hero-carousel {
+        max-width: 250px;
+        /* Tamaño de la imagen de alitas/hamburguesa en móvil */
+    }
+
+    .hero-buttons {
+        gap: 10px;
+        /* Separación entre ORDENAR y VER MENÚ */
+    }
+}
+
+/* ==========================================================================
+   AJUSTE DE CENTRADO Y ESPACIADO VERTICAL EN MÓVIL
+   ========================================================================== */
+@media (max-width: 639px) {
+    .hero {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        /* Centra todo el bloque verticalmente en la pantalla */
+        justify-content: center;
+        padding-top: 120px;
+        /* Compensa la altura del header y el logo */
+        padding-bottom: 105px;
+        /* Compensa el espacio del widget de WhatsApp abajo */
+    }
+
+    .hero-container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        /* Separa uniformemente badge, título, imagen y botones */
+    }
+
+    /* Quitamos márgenes fijos apretados para que el gap reparta el aire */
+    .location-rating-badge,
+    .celestial-title-wrapper,
+    .hero-container .subtitle,
+    .hero-showcase {
+        margin-bottom: 0;
+    }
+
+    .hero-carousel {
+        max-width: 280px;
+        /* Un poco más protagonista en el centro */
+    }
+
+    .hero-buttons {
+        margin-top: 6px;
+    }
+}
