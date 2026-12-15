@@ -2686,7 +2686,7 @@ img {
         align-items: center;
         /* Centra todo el bloque verticalmente en la pantalla */
         justify-content: center;
-        padding-top: 120px;
+        padding-top: 200px;
         /* Compensa la altura del header y el logo */
         padding-bottom: 105px;
         /* Compensa el espacio del widget de WhatsApp abajo */
